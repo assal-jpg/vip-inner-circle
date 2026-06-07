@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Inner Circle — Performance Golf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --red:#fd3300; --red-deep:#db2c00; --ink:#1d1a1a; --ink2:#2a2626; --black:#100e0e; --cream:#f5f2ec; --cream2:#fcfbf9; --gold:#ab8c52; --gold-l:#e8d4ae; --muted:#7b726c; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--cream); color:var(--ink); font-family:"Inter",-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  img{ display:block; max-width:100%; }
+  .container{ max-width:1080px; margin:0 auto; padding:0 26px; }
+  .red{ color:var(--red); }
+  a.btn{ display:inline-block; background:var(--red); color:#fff; font-weight:700; text-decoration:none; padding:18px 42px; border-radius:9px; font-size:18px; box-shadow:0 10px 30px rgba(253,51,0,.32); transition:.15s; }
+  a.btn:hover{ background:var(--red-deep); transform:translateY(-2px); }
+  .cover{ position:relative; min-height:98vh; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; color:#fff; }
+  .cover .bg{ position:absolute; inset:0; background:url('https://cdn.shopify.com/s/files/1/0680/3020/2177/files/RCD_DRONE-148.jpg?width=1800') center/cover; transform:scale(1.04); }
+  .cover .scrim{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,14,14,.85) 0%, rgba(16,14,14,.66) 48%, rgba(16,14,14,.95) 100%); }
+  .cover .top{ position:relative; z-index:2; padding:30px 26px; max-width:1080px; margin:0 auto; width:100%; display:flex; justify-content:space-between; align-items:center; }
+  .cover .top img{ height:30px; }
+  .cover .top .conf{ font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold-l); }
+  .cover .mid{ position:relative; z-index:2; max-width:1080px; margin:0 auto; width:100%; padding:0 26px 84px; }
+  .cover .eyebrow{ display:inline-flex; align-items:center; gap:10px; font-size:13px; letter-spacing:3px; text-transform:uppercase; font-weight:600; margin-bottom:22px; }
+  .cover .eyebrow:before{ content:""; width:32px; height:2px; background:var(--red); }
+  .cover h1{ font-size:clamp(42px,7.4vw,84px); font-weight:900; letter-spacing:-2px; line-height:1; margin-bottom:20px; }
+  .cover h1 .red{ color:var(--red); }
+  .cover .sub{ font-size:clamp(17px,2.2vw,22px); color:#d8d2ca; max-width:640px; margin-bottom:32px; }
+  .quote{ background:var(--black); color:#efe9e0; text-align:center; padding:84px 0; }
+  .quote p{ font-size:clamp(24px,3.6vw,40px); font-weight:300; line-height:1.34; max-width:900px; margin:0 auto; }
+  .quote p b{ color:var(--red); font-weight:700; }
+  section{ padding:84px 0; }
+  .kicker{ text-align:center; font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:12px; }
+  h2.sec{ text-align:center; font-size:clamp(28px,4.4vw,46px); font-weight:900; letter-spacing:-1px; line-height:1.08; margin-bottom:12px; }
+  .lede{ text-align:center; font-size:18px; color:#5f574f; max-width:640px; margin:0 auto 44px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card{ background:#fff; border:1px solid #e7e1d7; border-radius:16px; padding:28px; box-shadow:0 8px 24px rgba(0,0,0,.05); }
+  .card.flag{ border-color:rgba(253,51,0,.35); }
+  .card .tag{ display:inline-block; font-size:11px; letter-spacing:1px; text-transform:uppercase; background:var(--red); color:#fff; font-weight:800; padding:3px 10px; border-radius:20px; margin-bottom:12px; }
+  .card .ic{ width:46px; height:46px; border-radius:12px; background:rgba(253,51,0,.1); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:14px; }
+  .card h3{ font-size:20px; font-weight:800; margin-bottom:6px; }
+  .card p{ font-size:15px; color:#6b635b; }
+  @media(max-width:700px){ .grid{ grid-template-columns:1fr; } }
+  .coaches{ background:var(--ink); }
+  .coaches .kicker{ color:var(--red); } .coaches h2.sec{ color:#fff; } .coaches .lede{ color:#c7c0b7; }
+  .coach-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  .coach{ position:relative; border-radius:14px; overflow:hidden; aspect-ratio:3/4; background:#000; box-shadow:0 14px 40px rgba(0,0,0,.5); }
+  .coach img{ width:100%; height:100%; object-fit:cover; }
+  .coach .cap{ position:absolute; left:0; right:0; bottom:0; padding:28px 12px 12px; background:linear-gradient(0deg, rgba(16,14,14,.95), transparent); }
+  .coach .cap b{ display:block; font-size:14px; font-weight:800; color:#fff; } .coach .cap span{ font-size:10px; color:var(--gold-l); }
+  @media(max-width:820px){ .coach-grid{ grid-template-columns:repeat(2,1fr); } }
+  .band{ position:relative; overflow:hidden; background:var(--black); text-align:center; }
+  .band .bg{ position:absolute; inset:0; background:url('https://cdn.shopify.com/s/files/1/0680/3020/2177/files/20250122-CLST-MODEL-RANGE-0008.jpg?width=1600') center/cover; opacity:.22; }
+  .band .in{ position:relative; z-index:2; padding:92px 24px; }
+  .band h2{ font-size:clamp(30px,5vw,52px); font-weight:900; letter-spacing:-1.2px; color:#fff; margin-bottom:14px; }
+  .band p{ color:#cfc8bf; max-width:560px; margin:0 auto 28px; font-size:18px; }
+  footer{ background:var(--black); color:#9a938b; text-align:center; padding:38px 26px; }
+  footer img{ height:24px; margin:0 auto 14px; opacity:.85; } footer p{ font-size:12px; max-width:640px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="bg"></div><div class="scrim"></div>
+    <div class="top">
+      <img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/PG1-Symbol-White.png?width=120" alt="Performance Golf">
+      <span class="conf">By Invitation</span>
+    </div>
+    <div class="mid">
+      <div class="eyebrow">Founding Members Now Forming</div>
+      <h1>You Fixed Your Swing.<br>Now Enter the <span class="red">Inner Circle.</span></h1>
+      <p class="sub">The private membership for golfers who've completed the Elite transformation — and refuse to plateau. One academy every year, the world's best coaches in your corner, and a room of serious players who never let you coast.</p>
+      <a href="https://go.oncehub.com/VIPGolfExperience" target="_blank" rel="noopener" class="btn">Request Your Founding Invitation →</a>
+    </div>
+  </div>
+
+  <div class="quote">
+    <div class="container">
+      <p>The players who keep getting better aren't the ones who did <b>one more program.</b> They're the ones who stayed in the right room — with the right coaches — <b>year after year.</b></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="kicker">The Membership</div>
+      <h2 class="sec">What's Inside the Inner Circle</h2>
+      <p class="lede">This isn't another school. It's a standard of play — and a room — you renew every year.</p>
+      <div class="grid">
+        <div class="card flag"><span class="tag">Headline Benefit</span><div class="ic">⛳</div><h3>A Private Academy Every Year — Your Choice of Destination</h3><p>One full academy annually, at the course you've always wanted to play. You pick where; we bring your coach to you.</p></div>
+        <div class="card"><div class="ic">🏌️</div><h3>Members-Only Retreats</h3><p>On-course playing lessons where golf is truly won, plus guest tour pros and your coaching team.</p></div>
+        <div class="card"><div class="ic">📲</div><h3>Direct Coach Access, Year-Round</h3><p>A direct line to your instructor and first pick on every academy date — no waiting, no guessing.</p></div>
+        <div class="card"><div class="ic">🤝</div><h3>The Room</h3><p>A small, private group of serious players who push each other, play together, and become real friends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coaches">
+    <div class="container">
+      <div class="kicker">Coached By The Best In The World</div>
+      <h2 class="sec">Your Inner Circle Coaching Team</h2>
+      <p class="lede">The legendary instructors who've shaped major champions — now in your corner, for life.</p>
+      <div class="coach-grid">
+        <div class="coach"><img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/hank_haney_2x_3201285e-4411-4706-8d0d-c458f61f78b6.webp?width=420" alt="Hank Haney"><div class="cap"><b>Hank Haney</b><span>Tiger's former coach</span></div></div>
+        <div class="coach"><img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/martin_chuck_2x_05f3cb6e-3f6c-4308-8f76-5851a1cfb505.webp?width=420" alt="Martin Chuck"><div class="cap"><b>Martin Chuck</b><span>Golf Digest Top Teacher</span></div></div>
+        <div class="coach"><img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/HTKT-cameron-mccormick_1.webp?width=420" alt="Cameron McCormick"><div class="cap"><b>Cameron McCormick</b><span>Coached a Masters champ</span></div></div>
+        <div class="coach"><img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/erika_larkin_3x_1a9b20dd-d3a8-4dfa-a6c0-7a1ef164e655.webp?width=420" alt="Erika Larkin"><div class="cap"><b>Erika Larkin</b><span>Golf Digest Best in State</span></div></div>
+        <div class="coach"><img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/HTKT-brian-mogg.webp?width=420" alt="Brian Mogg"><div class="cap"><b>Brian Mogg</b><span>Coach to major winners</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding:0;">
+    <div class="bg"></div>
+    <div class="in">
+      <h2>Founding Memberships Are Limited By Design</h2>
+      <p>We hand-select the founding group — the room only works when it's the right people. If that's you, let's talk.</p>
+      <a href="https://go.oncehub.com/VIPGolfExperience" target="_blank" rel="noopener" class="btn">Request Your Founding Invitation →</a>
+    </div>
+  </section>
+
+  <footer>
+    <img src="https://cdn.shopify.com/s/files/1/0680/3020/2177/files/PG1-Symbol-White.png?width=110" alt="Performance Golf">
+    <p>© Performance Golf · The Inner Circle is a private, invitation-based membership.</p>
+  </footer>
+</body>
+</html>
